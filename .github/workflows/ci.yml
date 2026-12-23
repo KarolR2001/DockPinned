@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Versions
+        run: sw_vers && swift --version
+      - name: Test
+        run: swift test
+      - name: Install as described in the README
+        run: ./install.sh
+      - name: The app is running
+        run: |
+          sleep 10
+          pgrep -x DockPinned
+          codesign --verify --strict "$HOME/Applications/DockPinned.app"
+      - name: Update over the installed version
+        run: |
+          ./install.sh
+          sleep 5
+          pgrep -x DockPinned
+      - name: Log
+        if: always()
+        run: /usr/bin/log show --last 10m --style compact --predicate 'subsystem == "io.github.karolr2001.DockPinned"'
+      - name: Uninstall
+        run: |
+          ./uninstall.sh
+          sleep 2
+          if pgrep -x DockPinned; then exit 1; fi
+          test ! -e "$HOME/Applications/DockPinned.app"
