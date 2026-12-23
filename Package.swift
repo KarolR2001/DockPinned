@@ -6,6 +6,7 @@ let package = Package(
     platforms: [.macOS(.v14)],
     targets: [
         .target(name: "DockCore"),
+        .executableTarget(name: "DockPinned", dependencies: ["DockCore"]),
         .testTarget(name: "DockCoreTests", dependencies: ["DockCore"]),
     ],
     swiftLanguageModes: [.v5]
