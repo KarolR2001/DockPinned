@@ -1,0 +1,24 @@
+/* English is the source language. To translate, copy this folder to <language>.lproj and change the right-hand side. */
+"Open Accessibility Settings…" = "Open Accessibility Settings…";
+"Keep the Dock on:" = "Keep the Dock on:";
+"Move Now" = "Move Now";
+"Pause" = "Pause";
+"Resume" = "Resume";
+"Launch at Login" = "Launch at Login";
+"Quit DockPinned" = "Quit DockPinned";
+"Could not change Launch at Login" = "Could not change Launch at Login";
+"Which display should keep the Dock?" = "Which display should keep the Dock?";
+"This is a new set of displays. Your choice will be remembered, and you can change it in the menu." = "This is a new set of displays. Your choice will be remembered, and you can change it in the menu.";
+"Remember" = "Remember";
+"Not Now" = "Not Now";
+"Needs Accessibility permission" = "Needs Accessibility permission";
+"One display, nothing to guard" = "One display, nothing to guard";
+"Paused" = "Paused";
+"Not needed: displays share one Space" = "Not needed: displays share one Space";
+"Inactive: the Dock is on the side" = "Inactive: the Dock is on the side";
+"Choose a display for this setup" = "Choose a display for this setup";
+"Could not start guarding" = "Could not start guarding";
+"The Dock is in place" = "The Dock is in place";
+"macOS cannot show the Dock on this display" = "macOS cannot show the Dock on this display";
+"Could not move the Dock" = "Could not move the Dock";
+"The Dock will return when the mouse rests" = "The Dock will return when the mouse rests";
